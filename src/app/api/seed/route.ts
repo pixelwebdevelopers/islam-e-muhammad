@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import mysql from "mysql2/promise";
-import { spawn } from "node:child_process";
-import path from "node:path";
+import { runSeeder, SEEDER_DB_CONFIG } from "@/lib/seeder";
 
 export const dynamic = "force-dynamic";
 
@@ -31,20 +30,10 @@ function getSeedState(): SeedState {
 }
 
 async function getDatabaseStats() {
-  const host = "localhost";
-  const port = 3306;
-  const user = "u535439802_islam";
-  const password = process.env.SEED_MYSQL_PASSWORD || "Islam@6015";
-  const database = "u535439802_islam";
-
   let conn: mysql.Connection | null = null;
   try {
     conn = await mysql.createConnection({
-      host,
-      port,
-      user,
-      password,
-      database,
+      ...SEEDER_DB_CONFIG,
       charset: "utf8mb4",
     });
 
@@ -71,7 +60,7 @@ async function getDatabaseStats() {
 
     return {
       connected: true,
-      database,
+      database: SEEDER_DB_CONFIG.database,
       counts: {
         surahs,
         verses,
@@ -84,7 +73,7 @@ async function getDatabaseStats() {
   } catch (err) {
     return {
       connected: false,
-      database,
+      database: SEEDER_DB_CONFIG.database,
       error: (err as Error).message,
       counts: {
         surahs: 0,
@@ -100,7 +89,7 @@ async function getDatabaseStats() {
   }
 }
 
-function startSeederProcess(force = false) {
+function startSeederInProcess(force = false) {
   const state = getSeedState();
   if (state.status === "running") return;
 
@@ -110,45 +99,23 @@ function startSeederProcess(force = false) {
   state.error = null;
   state.logs = [`[${state.startedAt}] Starting seeder...`];
 
-  const seedScript = path.join(process.cwd(), "scripts", "seed.mjs");
-  const args = force ? [seedScript] : [seedScript, "--if-empty"];
-
-  const child = spawn(process.execPath, args, {
-    cwd: process.cwd(),
-    env: process.env,
-  });
-
-  const pushLines = (chunk: Buffer) => {
-    const lines = chunk
-      .toString("utf8")
-      .split(/\r?\n/)
-      .map((l) => l.trim())
-      .filter(Boolean);
-    for (const line of lines) {
-      state.logs.push(line);
+  void runSeeder({
+    ifEmpty: !force,
+    onLog: (msg) => {
+      state.logs.push(msg);
       if (state.logs.length > 80) state.logs.shift();
-    }
-  };
-
-  child.stdout?.on("data", pushLines);
-  child.stderr?.on("data", pushLines);
-
-  child.on("error", (err) => {
-    state.status = "error";
-    state.error = err.message;
-    state.finishedAt = new Date().toISOString();
-    state.logs.push(`ERROR: ${err.message}`);
-  });
-
-  child.on("close", (code) => {
-    state.finishedAt = new Date().toISOString();
-    if (code === 0) {
+    },
+  })
+    .then(() => {
       state.status = "completed";
-    } else {
+      state.finishedAt = new Date().toISOString();
+    })
+    .catch((err: Error) => {
       state.status = "error";
-      state.error = `Seeder exited with code ${code}`;
-    }
-  });
+      state.error = err.message;
+      state.finishedAt = new Date().toISOString();
+      state.logs.push(`ERROR: ${err.message}`);
+    });
 }
 
 export async function GET(req: NextRequest) {
@@ -156,7 +123,7 @@ export async function GET(req: NextRequest) {
   const force = req.nextUrl.searchParams.get("force") === "1";
 
   if (!statusOnly) {
-    startSeederProcess(force);
+    startSeederInProcess(force);
   }
 
   const [stats, state] = await Promise.all([
@@ -172,7 +139,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const force = req.nextUrl.searchParams.get("force") === "1";
-  startSeederProcess(force);
+  startSeederInProcess(force);
 
   const [stats, state] = await Promise.all([
     getDatabaseStats(),

@@ -1,15 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import dotenv from "dotenv";
 import mysql from "mysql2/promise";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
-
-// Load .env.local first, fallback to .env
-dotenv.config({ path: path.join(ROOT_DIR, ".env.local") });
-dotenv.config({ path: path.join(ROOT_DIR, ".env") });
 
 const args = process.argv.slice(2);
 const ifEmpty = args.includes("--if-empty");

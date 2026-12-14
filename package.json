@@ -7,9 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "node scripts/seed.mjs",
-    "seed:quran": "node scripts/seed.mjs --quran",
-    "seed:hadith": "node scripts/seed.mjs --hadith"
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.mjs",
+    "seed:quran": "node --env-file-if-exists=.env.local scripts/seed.mjs --quran",
+    "seed:hadith": "node --env-file-if-exists=.env.local scripts/seed.mjs --hadith"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
