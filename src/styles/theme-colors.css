@@ -1,0 +1,90 @@
+/* ==========================================================================
+   SINGLE CENTRALIZED COLOR SCHEME FILE
+   Change the color values in this file to update the entire website's theme
+   across both Light Mode (:root) and Dark Mode (html.dark).
+   Default Theme: Islamic Emerald Green & Warm Gold
+   ========================================================================== */
+
+:root {
+  /* Brand / Primary Colors */
+  --color-primary: #0f766e;          /* Deep Islamic Emerald-Teal */
+  --color-primary-hover: #0d5c56;    /* Darker hover state */
+  --color-primary-light: #e6f4f1;    /* Soft tinted background */
+  --color-primary-foreground: #ffffff;
+
+  /* Secondary / Accent Colors */
+  --color-accent: #b45309;           /* Warm Islamic Gold / Amber */
+  --color-accent-light: #fef3c7;
+  --color-accent-foreground: #ffffff;
+
+  /* Hero Banner Gradient */
+  --color-hero-from: #064e3b;
+  --color-hero-via: #0f766e;
+  --color-hero-to: #047857;
+
+  /* Backgrounds & Surfaces */
+  --color-bg: #f8faf9;               /* Page background */
+  --color-bg-secondary: #eef5f2;     /* Subtle section contrast */
+  --color-surface: #ffffff;          /* Cards, panels, navbar */
+  --color-surface-elevated: #ffffff; /* Dropdowns, modals */
+
+  /* Typography Colors */
+  --color-text: #111827;             /* Main body text */
+  --color-text-muted: #4b5563;       /* Secondary labels */
+  --color-text-arabic: #064e3b;      /* Crisp dark emerald for Arabic script */
+  --color-text-urdu: #1f2937;        /* High-contrast slate for Urdu script */
+
+  /* Borders & Dividers */
+  --color-border: #d1e2dc;
+  --color-border-strong: #9ec5b8;
+
+  /* Hadith Grade Badges */
+  --color-badge-sahih-bg: #dcfce7;
+  --color-badge-sahih-text: #166534;
+  --color-badge-hasan-bg: #fef9c3;
+  --color-badge-hasan-text: #854d0e;
+  --color-badge-daif-bg: #fee2e2;
+  --color-badge-daif-text: #991b1b;
+}
+
+html.dark {
+  /* Brand / Primary Colors */
+  --color-primary: #14b8a6;          /* Brighter Emerald-Teal for dark backgrounds */
+  --color-primary-hover: #2dd4bf;
+  --color-primary-light: #0f2e2b;
+  --color-primary-foreground: #042f2e;
+
+  /* Secondary / Accent Colors */
+  --color-accent: #f59e0b;
+  --color-accent-light: #3b2806;
+  --color-accent-foreground: #1c1917;
+
+  /* Hero Banner Gradient */
+  --color-hero-from: #022c22;
+  --color-hero-via: #064e3b;
+  --color-hero-to: #065f46;
+
+  /* Backgrounds & Surfaces */
+  --color-bg: #0b1110;
+  --color-bg-secondary: #111b19;
+  --color-surface: #14201e;
+  --color-surface-elevated: #192926;
+
+  /* Typography Colors */
+  --color-text: #f3f4f6;
+  --color-text-muted: #9ca3af;
+  --color-text-arabic: #a7f3d0;
+  --color-text-urdu: #e5e7eb;
+
+  /* Borders & Dividers */
+  --color-border: #233834;
+  --color-border-strong: #32524c;
+
+  /* Hadith Grade Badges */
+  --color-badge-sahih-bg: #14532d;
+  --color-badge-sahih-text: #bbf7d0;
+  --color-badge-hasan-bg: #713f12;
+  --color-badge-hasan-text: #fef08a;
+  --color-badge-daif-bg: #7f1d1d;
+  --color-badge-daif-text: #fecaca;
+}
