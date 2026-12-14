@@ -166,25 +166,21 @@ const HADITH_BOOKS_META = [
 ];
 
 async function initDatabase() {
-  const host = process.env.MYSQL_HOST || "localhost";
-  const port = Number(process.env.MYSQL_PORT || 3306);
-  const user = process.env.MYSQL_USER || "root";
-  const password = process.env.MYSQL_PASSWORD || "";
-  const database = process.env.MYSQL_DATABASE || "islamic_muhammad";
+  const host = "localhost";
+  const port = 3306;
+  const user = "u535439802_islam";
+  const password = process.env.SEED_MYSQL_PASSWORD || "Islam@6015";
+  const database = "u535439802_islam";
 
   const conn = await mysql.createConnection({
     host,
     port,
     user,
     password,
+    database,
     charset: "utf8mb4",
     multipleStatements: true,
   });
-
-  await conn.query(
-    `CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
-  );
-  await conn.changeUser({ database });
 
   const schemaSql = fs.readFileSync(
     path.join(ROOT_DIR, "database", "schema.sql"),

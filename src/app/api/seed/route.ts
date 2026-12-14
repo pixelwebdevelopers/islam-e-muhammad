@@ -31,11 +31,11 @@ function getSeedState(): SeedState {
 }
 
 async function getDatabaseStats() {
-  const host = process.env.MYSQL_HOST || "localhost";
-  const port = Number(process.env.MYSQL_PORT || 3306);
-  const user = process.env.MYSQL_USER || "root";
-  const password = process.env.MYSQL_PASSWORD || "";
-  const database = process.env.MYSQL_DATABASE || "islamic_muhammad";
+  const host = "localhost";
+  const port = 3306;
+  const user = "u535439802_islam";
+  const password = process.env.SEED_MYSQL_PASSWORD || "Islam@6015";
+  const database = "u535439802_islam";
 
   let conn: mysql.Connection | null = null;
   try {

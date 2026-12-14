@@ -9,9 +9,9 @@ function getPool(): mysql.Pool {
     global.__mysqlPool = mysql.createPool({
       host: process.env.MYSQL_HOST || "localhost",
       port: Number(process.env.MYSQL_PORT || 3306),
-      user: process.env.MYSQL_USER || "root",
-      password: process.env.MYSQL_PASSWORD || "",
-      database: process.env.MYSQL_DATABASE || "islamic_muhammad",
+      user: process.env.MYSQL_USER || "u535439802_islam",
+      password: process.env.MYSQL_PASSWORD ?? "Islam@6015",
+      database: process.env.MYSQL_DATABASE || "u535439802_islam",
       charset: "utf8mb4",
       waitForConnections: true,
       connectionLimit: 10,
