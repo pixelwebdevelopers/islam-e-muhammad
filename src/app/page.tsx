@@ -1,41 +1,18 @@
 import React from "react";
 import Link from "next/link";
-import { BookOpen, Library, Sparkles, Volume2 } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Sparkles, Volume2 } from "lucide-react";
 import { HeroSearchBar } from "@/components/HeroSearchBar";
+import { DateBanner } from "@/components/DateBanner";
 import { getDailyHighlights, getHadithBooks } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
-
-function getFormattedDates() {
-  const now = new Date();
-  const gregorian = new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(now);
-
-  let hijri = "";
-  try {
-    hijri = new Intl.DateTimeFormat("en-TN-u-ca-islamic", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }).format(now);
-  } catch {
-    hijri = "";
-  }
-
-  return { gregorian, hijri };
-}
 
 export default async function HomePage() {
   const [books, highlights] = await Promise.all([
     getHadithBooks(),
     getDailyHighlights(),
   ]);
-
-  const { gregorian, hijri } = getFormattedDates();
 
   const displayBooks =
     books.length > 0
@@ -55,14 +32,10 @@ export default async function HomePage() {
       {/* Hero Banner */}
       <section className="hero-gradient px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-5xl text-center">
-          <div className="mb-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium backdrop-blur-sm">
-            {hijri && <span>{hijri}</span>}
-            {hijri && <span>•</span>}
-            <span>{gregorian}</span>
-          </div>
+          <DateBanner />
 
           <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
-            Islamic Muhammad
+            Islam e Muhammad
           </h1>
           <p className="font-arabic mt-3 text-2xl text-white/95 sm:text-3xl">
             بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
@@ -77,44 +50,98 @@ export default async function HomePage() {
 
       {/* Primary Entry Cards: Al-Quran & Al-Hadees */}
       <section className="mx-auto -mt-8 max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* Al-Quran Card */}
           <Link
             href="/alquran"
-            className="group flex items-start gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-md transition hover:-translate-y-0.5 hover:border-[var(--color-primary)]"
+            className="group flex flex-col overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-[var(--color-primary)] hover:shadow-xl sm:flex-row sm:items-stretch sm:gap-5 sm:p-5"
           >
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-              <BookOpen className="h-7 w-7" />
+            <div className="relative h-52 w-full shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] sm:h-auto sm:w-44">
+              <Image
+                src="/cards/alquran-card.jpg"
+                alt="Al-Quran Al-Kareem"
+                fill
+                sizes="(max-width: 640px) 100vw, 176px"
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-xl font-bold text-[var(--color-text)] group-hover:text-[var(--color-primary)]">
+
+            <div className="mt-4 flex flex-1 flex-col justify-between sm:mt-0">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-full bg-[var(--color-primary-light)] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--color-primary)]">
+                    114 Surahs
+                  </span>
+                  <span className="font-arabic text-xl text-[var(--color-primary)]">
+                    القرآن الكريم
+                  </span>
+                </div>
+                <h2 className="mt-2 text-2xl font-bold text-[var(--color-text)] transition group-hover:text-[var(--color-primary)]">
                   Al-Quran Al-Kareem
                 </h2>
-                <span className="font-arabic text-lg text-[var(--color-primary)]">القرآن الكريم</span>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                  Read all 114 Surahs with Uthmani script, Urdu &amp; English translations, Tafseer, Word-by-Word, Root analysis, and audio recitation.
+                </p>
               </div>
-              <p className="mt-1.5 text-sm text-[var(--color-text-muted)]">
-                Read all 114 Surahs with Arabic Uthmani script, Urdu &amp; English translations, Tafseer, Word-by-Word, Root analysis, and audio recitation.
-              </p>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] pt-3">
+                <div className="flex flex-wrap gap-1.5 text-[11px] font-medium text-[var(--color-text-muted)]">
+                  <span className="rounded-md bg-[var(--color-bg-secondary)] px-2 py-0.5">Audio</span>
+                  <span className="rounded-md bg-[var(--color-bg-secondary)] px-2 py-0.5">Tafseer</span>
+                  <span className="rounded-md bg-[var(--color-bg-secondary)] px-2 py-0.5">Roots</span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--color-primary)]">
+                  Explore Quran
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
             </div>
           </Link>
 
+          {/* Al-Hadees Card */}
           <Link
             href="/hadith/bukhari"
-            className="group flex items-start gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-md transition hover:-translate-y-0.5 hover:border-[var(--color-primary)]"
+            className="group flex flex-col overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-[var(--color-primary)] hover:shadow-xl sm:flex-row sm:items-stretch sm:gap-5 sm:p-5"
           >
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-light)] text-[var(--color-primary)]">
-              <Library className="h-7 w-7" />
+            <div className="relative h-52 w-full shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] sm:h-auto sm:w-44">
+              <Image
+                src="/cards/hadith-card.jpg"
+                alt="Al-Hadees Collections"
+                fill
+                sizes="(max-width: 640px) 100vw, 176px"
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-xl font-bold text-[var(--color-text)] group-hover:text-[var(--color-primary)]">
+
+            <div className="mt-4 flex flex-1 flex-col justify-between sm:mt-0">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-full bg-[var(--color-accent-light)] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent)]">
+                    Authentic Books
+                  </span>
+                  <span className="font-arabic text-xl text-[var(--color-primary)]">
+                    الحديث الشريف
+                  </span>
+                </div>
+                <h2 className="mt-2 text-2xl font-bold text-[var(--color-text)] transition group-hover:text-[var(--color-primary)]">
                   Al-Hadees Collections
                 </h2>
-                <span className="font-arabic text-lg text-[var(--color-primary)]">الحديث الشريف</span>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                  Browse chapters, hadith numbers, authenticity grades, and side-by-side Arabic, Urdu, and English texts across major Hadith books.
+                </p>
               </div>
-              <p className="mt-1.5 text-sm text-[var(--color-text-muted)]">
-                Browse chapters, hadith numbers, authenticity grades, and side-by-side Arabic, Urdu, and English texts across major Hadith books.
-              </p>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] pt-3">
+                <div className="flex flex-wrap gap-1.5 text-[11px] font-medium text-[var(--color-text-muted)]">
+                  <span className="rounded-md bg-[var(--color-bg-secondary)] px-2 py-0.5">Arabic</span>
+                  <span className="rounded-md bg-[var(--color-bg-secondary)] px-2 py-0.5">Urdu</span>
+                  <span className="rounded-md bg-[var(--color-bg-secondary)] px-2 py-0.5">Graded</span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--color-primary)]">
+                  Explore Hadith
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
             </div>
           </Link>
         </div>
@@ -146,7 +173,7 @@ export default async function HomePage() {
                   {highlights.verse.text_ar}
                 </p>
                 {highlights.verse.text_ur && (
-                  <p className="font-urdu text-lg">{highlights.verse.text_ur}</p>
+                  <p className="font-urdu text-2xl">{highlights.verse.text_ur}</p>
                 )}
                 {highlights.verse.text_en && (
                   <p className="font-english text-sm text-[var(--color-text-muted)]">
@@ -198,7 +225,7 @@ export default async function HomePage() {
                   </p>
                 )}
                 {highlights.hadith.text_ur && (
-                  <p className="font-urdu line-clamp-3 text-base">
+                  <p className="font-urdu line-clamp-3 text-xl">
                     {highlights.hadith.text_ur}
                   </p>
                 )}

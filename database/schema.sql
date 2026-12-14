@@ -1,4 +1,4 @@
--- Database schema for Islamic Muhammad (islamemuhammad.com)
+-- Database schema for Islam e Muhammad (islamemuhammad.com)
 -- Charset utf8mb4 ensures full support for Arabic diacritics, Urdu Nastaliq, and English.
 
 CREATE TABLE IF NOT EXISTS surahs (

@@ -49,7 +49,7 @@ export function SurahReaderClient({ verses }: { verses: Verse[] }) {
               {v.text_ur && (
                 <p
                   className="font-urdu mb-3"
-                  style={{ fontSize: `${1.2 * scale}rem` }}
+                  style={{ fontSize: `${1.55 * scale}rem` }}
                 >
                   {v.text_ur}
                 </p>

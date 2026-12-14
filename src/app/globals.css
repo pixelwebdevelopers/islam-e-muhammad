@@ -77,13 +77,18 @@ body {
   font-family: "AlHadeesArabic", "AlHadeesArabicAlt", "Amiri", "Traditional Arabic", serif;
   direction: rtl;
   line-height: 2.25;
+}
+:where(.font-arabic) {
   color: var(--color-text-arabic);
 }
 
 .font-urdu {
   font-family: "AlHadeesUrdu", "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
   direction: rtl;
-  line-height: 2.35;
+  font-size: 1.45rem;
+  line-height: 2.55;
+}
+:where(.font-urdu) {
   color: var(--color-text-urdu);
 }
 
@@ -91,6 +96,8 @@ body {
   font-family: "AlHadeesEnglish", system-ui, -apple-system, sans-serif;
   direction: ltr;
   line-height: 1.7;
+}
+:where(.font-english) {
   color: var(--color-text);
 }
 
@@ -101,4 +108,23 @@ body {
     var(--color-hero-via) 50%,
     var(--color-hero-to) 100%
   );
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }

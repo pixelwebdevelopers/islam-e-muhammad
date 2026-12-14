@@ -90,7 +90,7 @@ export default async function SearchQuranPage({
                 </Link>
               </div>
               <p className="font-arabic mb-3 text-2xl">{v.text_ar}</p>
-              {v.text_ur && <p className="font-urdu mb-2 text-lg">{v.text_ur}</p>}
+              {v.text_ur && <p className="font-urdu mb-2 text-2xl">{v.text_ur}</p>}
               {v.text_en && (
                 <p className="font-english text-sm text-[var(--color-text-muted)]">
                   {v.text_en}

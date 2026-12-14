@@ -209,8 +209,8 @@ async function seedNamesOfAllah(conn) {
 }
 
 async function seedQuran(conn) {
-  console.log(`\n→ Seeding Quran (up to ${limitSurahs} Surahs) from api.quran.com/v4 & EveryAyah...`);
-  const chaptersRes = await fetchJson("https://api.quran.com/v4/chapters?language=en");
+  console.log(`\n→ Seeding Quran (up to ${limitSurahs} Surahs) from api.quran.com/api/v4 & EveryAyah...`);
+  const chaptersRes = await fetchJson("https://api.quran.com/api/v4/chapters?language=en");
   const chapters = (chaptersRes.chapters || []).slice(0, limitSurahs);
 
   for (const ch of chapters) {
@@ -240,14 +240,14 @@ async function seedQuran(conn) {
 
     // Fetch verses with Arabic Uthmani, English (131), Urdu (97), and word-by-word
     const versesRes = await fetchJson(
-      `https://api.quran.com/v4/verses/by_chapter/${ch.id}?language=en&words=true&translations=131,97&fields=text_uthmani&word_fields=text_uthmani,transliteration,translation&per_page=300`
+      `https://api.quran.com/api/v4/verses/by_chapter/${ch.id}?language=en&words=true&translations=131,97&fields=text_uthmani&word_fields=text_uthmani,transliteration,translation&per_page=300`
     );
 
     // Fetch Tafsir Ibn Kathir English (169)
     let tafsirMap = new Map();
     try {
       const tafsirRes = await fetchJson(
-        `https://api.quran.com/v4/tafsirs/169/by_chapter/${ch.id}?per_page=300`
+        `https://api.quran.com/api/v4/tafsirs/169/by_chapter/${ch.id}?per_page=300`
       );
       for (const t of tafsirRes.tafsirs || []) {
         tafsirMap.set(t.verse_key, stripHtml(t.text));

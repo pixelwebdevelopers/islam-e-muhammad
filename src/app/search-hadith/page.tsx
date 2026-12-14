@@ -82,7 +82,7 @@ export default async function SearchHadithPage({
                 </Link>
               </div>
               {h.text_ar && <p className="font-arabic mb-3 text-xl">{h.text_ar}</p>}
-              {h.text_ur && <p className="font-urdu mb-2 text-base">{h.text_ur}</p>}
+              {h.text_ur && <p className="font-urdu mb-2 text-xl">{h.text_ur}</p>}
               {h.text_en && (
                 <p className="font-english text-sm text-[var(--color-text-muted)]">
                   {h.text_en}

@@ -1,4 +1,4 @@
-# Islamic Muhammad (`islamemuhammad.com`)
+# Islam e Muhammad (`islamemuhammad.com`)
 
 A Next.js + MySQL replica of an Islamic Quran & Hadith encyclopedia, featuring:
 - **Light Mode & Dark Mode** toggle

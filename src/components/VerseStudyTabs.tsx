@@ -47,7 +47,7 @@ export function VerseStudyTabs({
               <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
                 Urdu Translation
               </h3>
-              <p className="font-urdu text-xl">
+              <p className="font-urdu text-2xl leading-[2.6]">
                 {verse.text_ur || "Urdu translation not available."}
               </p>
             </div>

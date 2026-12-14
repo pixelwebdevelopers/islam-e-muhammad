@@ -65,7 +65,7 @@ export function SingleHadithClient({
               </h2>
               <p
                 className="font-urdu"
-                style={{ fontSize: `${1.25 * scale}rem` }}
+                style={{ fontSize: `${1.6 * scale}rem` }}
               >
                 {hadith.text_ur}
               </p>
