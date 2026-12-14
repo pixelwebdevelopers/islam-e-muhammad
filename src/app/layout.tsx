@@ -11,6 +11,11 @@ export const metadata: Metadata = {
   title: "Islam e Muhammad — Al-Quran & Al-Hadees | islamemuhammad.com",
   description:
     "Read, listen, and search the Holy Quran and authentic Hadith collections in Arabic, Urdu, and English on Islam e Muhammad (islamemuhammad.com).",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export const dynamic = "force-dynamic";

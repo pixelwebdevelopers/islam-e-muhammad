@@ -12,6 +12,7 @@ dotenv.config({ path: path.join(ROOT_DIR, ".env.local") });
 dotenv.config({ path: path.join(ROOT_DIR, ".env") });
 
 const args = process.argv.slice(2);
+const ifEmpty = args.includes("--if-empty");
 const onlyQuran = args.includes("--quran");
 const onlyHadith = args.includes("--hadith");
 const seedAll = !onlyQuran && !onlyHadith;
@@ -425,9 +426,33 @@ async function seedHadiths(conn) {
   }
 }
 
+async function getTableCount(conn, table) {
+  const [rows] = await conn.query(`SELECT COUNT(*) AS cnt FROM \`${table}\``);
+  return Number(rows[0]?.cnt || 0);
+}
+
 async function main() {
   const conn = await initDatabase();
   try {
+    if (ifEmpty) {
+      const [namesCnt, surahsCnt, booksCnt] = await Promise.all([
+        getTableCount(conn, "names_of_allah"),
+        getTableCount(conn, "surahs"),
+        getTableCount(conn, "hadith_books"),
+      ]);
+
+      if (namesCnt > 0 && surahsCnt >= 114 && booksCnt >= HADITH_BOOKS_META.length) {
+        console.log("✓ Database already seeded. Skipping auto-seed.");
+        return;
+      }
+
+      if (namesCnt === 0) await seedNamesOfAllah(conn);
+      if (surahsCnt < 114) await seedQuran(conn);
+      if (booksCnt < HADITH_BOOKS_META.length) await seedHadiths(conn);
+      console.log("\n✅ Auto-seed completed successfully!");
+      return;
+    }
+
     if (seedAll || onlyQuran) {
       await seedNamesOfAllah(conn);
       await seedQuran(conn);

@@ -40,6 +40,12 @@ A Next.js + MySQL replica of an Islamic Quran & Hadith encyclopedia, featuring:
    ```
    Open [http://localhost:3000](http://localhost:3000).
 
+## Hostinger Node.js Auto-Seeding on Deployment
+This project includes [src/instrumentation.ts](src/instrumentation.ts), which automatically runs `node scripts/seed.mjs --if-empty` in the background when the Next.js server starts:
+- If MySQL tables are empty on first deployment, it creates the schema and populates all Quran, Audio, 99 Names, and Hadith data automatically without blocking server startup.
+- If the database is already populated, it exits immediately without re-seeding.
+- To disable auto-seeding on startup, set `AUTO_SEED_ON_START=false` in your environment variables.
+
 ## Customizing the Color Scheme
 All colors for both Light Mode (`:root`) and Dark Mode (`html.dark`) live in a single file:
 - `src/styles/theme-colors.css`
